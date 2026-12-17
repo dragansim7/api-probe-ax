@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <title>API Probe AX</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">AUTHORIZED API TESTING</p>
+        <h1>API Probe AX</h1>
+      </div>
+      <span class="badge">Android</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Load a test configuration</h2>
+        <p>Use a finite config for endpoints you own or are authorized to test.</p>
+        <label class="file-picker">
+          <span>Choose JSON config</span>
+          <input id="config-file" type="file" accept=".json,application/json">
+        </label>
+        <button id="load-example" class="secondary" type="button">Load example config</button>
+        <p id="config-summary" class="muted" aria-live="polite">No config loaded.</p>
+      </section>
+
+      <section id="credentials-card" class="card" hidden>
+        <h2>2. Enter credentials</h2>
+        <p>Values stay in memory for this run and are cleared afterward.</p>
+        <div id="credential-fields" class="fields"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Run bounded benchmark</h2>
+        <p class="notice">The app stops scheduling on 401, 403, 429, 5xx, Retry-After, CAPTCHA, or challenge signals. Already-started native requests may finish within their timeout. No identity or proxy rotation.</p>
+        <button id="run" type="button" disabled>Run benchmark</button>
+        <p id="run-status" class="status" aria-live="polite">Load a config to begin.</p>
+      </section>
+
+      <section class="card">
+        <div class="results-heading">
+          <h2>Results</h2>
+          <button id="export" class="secondary" type="button" disabled>Copy JSON</button>
+        </div>
+        <pre id="results" class="results" aria-live="polite">No benchmark run yet.</pre>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

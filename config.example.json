@@ -1,0 +1,77 @@
+{
+  "allowedOrigins": [
+    "https://api.example.test"
+  ],
+  "endpoints": [
+    {
+      "id": "status",
+      "url": "https://api.example.test/v1/status",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "tokenEnv": "API_TEST_TOKEN"
+      },
+      "headers": {
+        "accept": "application/json"
+      }
+    },
+    {
+      "id": "account",
+      "url": "https://api.example.test/v1/account",
+      "method": "GET",
+      "auth": {
+        "type": "cookie",
+        "cookieEnv": "API_TEST_COOKIE"
+      },
+      "headers": {
+        "accept": "application/json"
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "id": "steady-one-worker",
+      "workers": 1,
+      "requestsPerEndpoint": 5,
+      "delayMs": 1000,
+      "jitterMs": 100,
+      "connectionReuse": true,
+      "headers": {
+        "accept-language": "en"
+      },
+      "authOverrides": {
+        "status": {
+          "type": "cookie",
+          "cookieEnv": "API_TEST_STATUS_COOKIE"
+        }
+      },
+      "retry": {
+        "maxNetworkRetries": 0,
+        "backoffMs": 1000
+      }
+    },
+    {
+      "id": "steady-two-workers",
+      "workers": 2,
+      "requestsPerEndpoint": 5,
+      "delayMs": 1500,
+      "jitterMs": 100,
+      "connectionReuse": true,
+      "headers": {
+        "accept-language": "en"
+      },
+      "retry": {
+        "maxNetworkRetries": 0,
+        "backoffMs": 1000
+      }
+    }
+  ],
+  "budget": {
+    "maxTotalRequests": 20,
+    "maxDurationMs": 60000
+  },
+  "output": {
+    "resultsFile": "./results/runs.jsonl",
+    "recommendationFile": "./results/recommendation.json"
+  }
+}

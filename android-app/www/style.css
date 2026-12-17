@@ -1,0 +1,164 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+}
+
+header,
+.results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header {
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.eyebrow,
+.muted {
+  color: #9ca3af;
+}
+
+.eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.badge {
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #93c5fd;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #263449;
+  border-radius: 14px;
+  background: #111b2b;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.file-picker,
+button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+}
+
+.file-picker,
+button:not(:disabled) {
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.file-picker input {
+  display: none;
+}
+
+button.secondary {
+  margin-left: 0.4rem;
+  background: #263449;
+}
+
+button:disabled {
+  background: #374151;
+  color: #9ca3af;
+}
+
+.fields {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.65rem;
+  background: #0b1220;
+  color: #f9fafb;
+  font: inherit;
+}
+
+.notice {
+  border-left: 3px solid #f59e0b;
+  padding-left: 0.7rem;
+  color: #fde68a;
+}
+
+.status {
+  margin-top: 0.8rem;
+  color: #bfdbfe;
+}
+
+.results {
+  max-height: 55vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: #080d16;
+  color: #d1d5db;
+  font-size: 0.78rem;
+}

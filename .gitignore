@@ -1,0 +1,10 @@
+node_modules/
+results/
+*.local.json
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/src/main/assets/public/
+android-app/www/core/
+android-app/www/vendor/
+android-app/www/config.example.json

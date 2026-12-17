@@ -1,0 +1,8 @@
+{
+  "appId": "com.apiprobeax.app",
+  "appName": "API Probe AX",
+  "webDir": "android-app/www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
